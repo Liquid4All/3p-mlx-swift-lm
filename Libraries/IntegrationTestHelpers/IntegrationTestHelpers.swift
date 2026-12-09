@@ -1095,7 +1095,7 @@ public enum DecisionIntegrationTests {
     ) async throws {
         let decider = try await DecisionModelFactory.shared.loadContainer(
             from: downloader, using: tokenizerLoader, configuration: d1Configuration,
-            progressHandler: logProgress(d1Configuration.name))
+            progress: .download(logProgress(d1Configuration.name)))
         try check(decider.capabilities.media == [.images], "d1-3B must read images only")
 
         let text = try await decider.predict(
@@ -1158,7 +1158,7 @@ public enum DecisionIntegrationTests {
     ) async throws {
         let decider = try await DecisionModelFactory.shared.loadContainer(
             from: downloader, using: tokenizerLoader, configuration: d1OmniConfiguration,
-            progressHandler: logProgress(d1OmniConfiguration.name))
+            progress: .download(logProgress(d1OmniConfiguration.name)))
         try check(
             decider.capabilities.media == [.images, .audio], "d1-omni must read images and audio")
 

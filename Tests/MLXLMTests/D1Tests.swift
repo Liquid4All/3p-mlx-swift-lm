@@ -1050,8 +1050,8 @@ struct D1Tests {
         for generator in [nil, NoSystemMessageGenerator()] as [(any MessageGenerator)?] {
             var resolved = ResolvedModelConfiguration(directory: directory)
             resolved.messageGenerator = generator
-            let (model, _) = try await DecisionModelFactory.shared.loadD1(
-                resolved: resolved, modelID: "test/d1", tokenizerLoader: Loader())
+            let (model, _) = try await DecisionTypeRegistry.loadD1(
+                resolved: resolved, tokenizerLoader: Loader())
             #expect(model.imageSettings == expected)
             #expect(type(of: model.base) == LFM2VL.self)
         }

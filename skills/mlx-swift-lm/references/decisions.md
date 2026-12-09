@@ -62,6 +62,13 @@ let readsAudio = decider.capabilities.media.contains(.audio)  // false for d1-3B
 
 `loadContainer(from: directoryURL, using:)` loads a model directory that is already on disk.
 
+`DecisionModelFactory` is a `GenericModelFactory`. To load a model type of your own, write a
+`DecisionModel` and register a loader for its `model_type`:
+`await DecisionTypeRegistry.shared.registerModelType("my_decider") { _ in loader }`. A loader
+takes the resolved configuration and a tokenizer loader and returns a `DecisionModelContext`;
+`DecisionModelContext.load(configuration:tokenizerLoader:create:)` builds one from a model
+initializer.
+
 ## Asking Questions
 
 ```swift

@@ -277,6 +277,28 @@ download.
 d1-3B is an LFM2.5-VL fine-tune. `VLMModelFactory` loads it as an LFM2-VL model, so it also
 works for chat.
 
+## Registering A Model Type
+
+``DecisionModelFactory`` is a `GenericModelFactory`, like the other mlx-swift-lm factories.
+To load a model of your own, write a ``DecisionModel`` and register a loader for its
+`model_type` with ``DecisionTypeRegistry``. The registry is an actor, so the call is awaited.
+
+```swift
+await DecisionTypeRegistry.shared.registerModelType("my_decider") { _ in
+    { configuration, tokenizerLoader in
+        try await DecisionModelContext.load(
+            configuration: configuration, tokenizerLoader: tokenizerLoader
+        ) { data in
+            MyDecider(try JSONDecoder().decode(MyConfiguration.self, from: data))
+        }
+    }
+}
+```
+
+``DecisionModelContext/load(configuration:tokenizerLoader:create:)`` builds the model from
+`config.json`, then loads its weights and tokenizer. A loader can also build the
+``DecisionModelContext`` itself.
+
 ## Precision
 
 The models run in the precision of the checkpoint's weights.
@@ -318,6 +340,15 @@ The models run in the precision of the checkpoint's weights.
 
 - ``DecisionModelFactory``
 - ``DecisionContainer``
+- ``DecisionRegistry``
+
+### Model Types
+
+- ``DecisionTypeRegistry``
+- ``DecisionModelLoader``
+- ``DecisionModelContext``
+- ``DecisionModel``
+- ``DecisionProbabilities``
 
 ### Requests
 
